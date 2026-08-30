@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Exchange - Admin</title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/uikit.min.css'
+        ) }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+<aside class="admin-sidebar">
+
+    <div class="brand uk-margin-bottom">
+        P2P ADMIN
+    </div>
+
+
+    <a
+        href="/admin"
+        class="sidebar-link"
+    >
+        Dashboard
+    </a>
+
+
+    <a
+        href="/admin/orders"
+        class="sidebar-link"
+    >
+        Orders
+    </a>
+
+
+    <a
+        href="/admin/pending-orders"
+        class="sidebar-link"
+    >
+        Pending Orders
+    </a>
+
+
+    <a
+        href="/admin/users"
+        class="sidebar-link"
+    >
+        Users
+    </a>
+
+
+    <a
+        href="/admin/offers"
+        class="sidebar-link"
+    >
+        Offers
+    </a>
+
+
+    <a
+        href="/admin/exchange"
+        class="sidebar-link active"
+    >
+        Exchange
+    </a>
+
+
+    <a
+        href="/admin/logout"
+        class="sidebar-link uk-margin-large-top"
+    >
+        Logout
+    </a>
+
+
+    <button
+        class="theme-toggle uk-margin-top"
+        onclick="toggleTheme()"
+        type="button"
+    >
+        ◐
+    </button>
+
+</aside>
+
+
+
+<main class="admin-content">
+
+
+    <div class="page-header">
+
+        <span class="uk-text-meta">
+            PLATFORM
+        </span>
+
+        <h1 class="page-title">
+            Exchange
+        </h1>
+
+    </div>
+
+
+
+    <div
+        class="uk-card
+               uk-card-default
+               uk-card-body"
+    >
+
+        <h2>
+            Exchange Rates
+        </h2>
+
+
+        <p class="uk-text-muted">
+
+            These rates are used for all new
+            direct exchange orders.
+
+        </p>
+
+
+        <form
+            method="POST"
+            class="uk-margin-medium-top"
+        >
+
+
+            <div
+                class="uk-grid-small
+                       uk-child-width-1-2@m"
+                uk-grid
+            >
+
+
+                <div>
+
+                    <label
+                        class="uk-form-label"
+                    >
+                        Buy Rate
+                    </label>
+
+
+                    <div class="uk-form-controls">
+
+                        <input
+                            class="uk-input"
+                            type="number"
+                            name="buy_rate"
+                            step="0.000001"
+                            min="0"
+                            value="{{ rates.buy_rate }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div
+                        class="uk-text-small
+                               uk-text-muted
+                               uk-margin-small-top"
+                    >
+
+                        User buys USDT from platform.
+
+                    </div>
+
+                </div>
+
+
+
+                <div>
+
+                    <label
+                        class="uk-form-label"
+                    >
+                        Sell Rate
+                    </label>
+
+
+                    <div class="uk-form-controls">
+
+                        <input
+                            class="uk-input"
+                            type="number"
+                            name="sell_rate"
+                            step="0.000001"
+                            min="0"
+                            value="{{ rates.sell_rate }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div
+                        class="uk-text-small
+                               uk-text-muted
+                               uk-margin-small-top"
+                    >
+
+                        Platform buys USDT from user.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="uk-button
+                       uk-button-primary
+                       uk-margin-medium-top"
+            >
+
+                Update Rates
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+
+    <div
+        class="uk-alert-primary
+               uk-margin-medium-top"
+        uk-alert
+    >
+
+        <p>
+
+            Buy rate must be higher than sell rate.
+            This creates the platform spread.
+
+        </p>
+
+    </div>
+
+
+</main>
+
+</div>
+
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/uikit.min.js'
+    ) }}"
+></script>
+
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/theme.js'
+    ) }}"
+></script>
+
+
+</body>
+
+</html>

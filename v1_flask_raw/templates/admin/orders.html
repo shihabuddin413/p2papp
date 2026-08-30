@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Orders - Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/uikit.min.css'
+          ) }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+              'static',
+              filename='css/style.css'
+          ) }}">
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+<!-- ==================================================
+     SIDEBAR
+     ================================================== -->
+
+<aside class="admin-sidebar">
+
+    <div class="brand uk-margin-bottom">
+        P2P ADMIN
+    </div>
+
+
+    <a href="/admin"
+       class="sidebar-link">
+        Dashboard
+    </a>
+
+
+    <a href="/admin/orders"
+       class="sidebar-link active">
+        Orders
+    </a>
+
+
+    <a href="/admin/pending-orders"
+       class="sidebar-link">
+        Pending Orders
+    </a>
+
+
+    <a href="/admin/users"
+       class="sidebar-link">
+        Users
+    </a>
+
+
+    <a href="/admin/offers"
+       class="sidebar-link">
+        Offers
+    </a>
+
+    <a
+        href="/admin/exchange"
+        class="sidebar-link active"
+    >
+        Exchange
+    </a>
+
+
+    <a href="/admin/logout"
+       class="sidebar-link uk-margin-large-top">
+        Logout
+    </a>
+
+
+    <button
+        class="theme-toggle uk-margin-top"
+        onclick="toggleTheme()"
+        type="button">
+
+        ◐
+
+    </button>
+
+</aside>
+
+
+
+<!-- ==================================================
+     MAIN CONTENT
+     ================================================== -->
+
+<main class="admin-content">
+
+
+{% if order %}
+
+
+<!-- ==================================================
+     ORDER DETAIL
+     ================================================== -->
+
+<div class="page-header">
+
+    <span class="uk-text-meta">
+        ORDER
+    </span>
+
+    <h1 class="page-title">
+        #{{ order.id }}
+    </h1>
+
+</div>
+
+
+
+<div
+    class="uk-card
+           uk-card-default
+           uk-card-body"
+>
+
+
+    <!-- STATUS -->
+
+    <div
+        class="uk-flex
+               uk-flex-between
+               uk-flex-middle
+               uk-margin-medium-bottom"
+    >
+
+        <div>
+
+            <span class="uk-text-meta">
+                CURRENT STATUS
+            </span>
+
+            <div
+                id="order-status"
+                class="status-badge uk-margin-small-top"
+            >
+
+                {{ order.status }}
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="live-indicator"
+            class="uk-text-small uk-text-muted"
+        >
+
+            ● Live
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ORDER INFORMATION -->
+
+    <dl class="uk-description-list">
+
+        <dt>Buyer</dt>
+
+        <dd id="buyer-username">
+            {{ order.buyer_username }}
+        </dd>
+
+
+        <dt>Seller</dt>
+
+        <dd id="seller-username">
+            {{ order.seller_username }}
+        </dd>
+
+
+        <dt>Amount</dt>
+
+        <dd id="order-amount">
+            {{ order.amount }} USDT
+        </dd>
+
+
+        <dt>Price</dt>
+
+        <dd id="order-price">
+            £{{ order.price }}
+        </dd>
+
+
+        <dt>Payment Method</dt>
+
+        <dd id="payment-method">
+            {{ order.payment_method }}
+        </dd>
+
+    </dl>
+
+
+    <hr>
+
+
+    <!-- STATUS UPDATE -->
+
+    <form
+        action="/admin/orders/{{ order.id }}/status"
+        method="POST"
+    >
+
+        <label
+            class="uk-form-label"
+            for="status"
+        >
+            Change Status
+        </label>
+
+
+        <div
+            class="uk-flex
+                   uk-flex-middle
+                   uk-margin-small-top"
+        >
+
+            <select
+                id="status"
+                class="uk-select"
+                name="status"
+                style="max-width: 280px;"
+            >
+
+                <option value="PENDING">
+                    PENDING
+                </option>
+
+                <option value="PAYMENT_SENT">
+                    PAYMENT_SENT
+                </option>
+
+                <option value="PAYMENT_CONFIRMED">
+                    PAYMENT_CONFIRMED
+                </option>
+
+                <option value="SETTLED">
+                    SETTLED
+                </option>
+
+                <option value="CANCELLED">
+                    CANCELLED
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                class="uk-button
+                       uk-button-primary
+                       uk-margin-left"
+            >
+
+                Update Status
+
+            </button>
+
+        </div>
+
+    </form>
+
+
+</div>
+
+
+
+{% else %}
+
+
+<!-- ==================================================
+     ORDERS LIST
+     ================================================== -->
+
+<div class="page-header">
+
+
+    <div
+        class="uk-flex
+               uk-flex-between
+               uk-flex-middle"
+    >
+
+        <div>
+
+            <span class="uk-text-meta">
+                ADMINISTRATION
+            </span>
+
+            <h1 class="page-title">
+                Orders
+            </h1>
+
+        </div>
+
+
+        <div>
+
+            <span
+                id="live-indicator"
+                class="status-badge"
+            >
+
+                ● Live
+
+            </span>
+
+
+            <span
+                id="pending-count"
+                class="status-badge status-pending uk-margin-small-left"
+            >
+
+                Pending:
+                {{ orders|selectattr(
+                    "status",
+                    "equalto",
+                    "PENDING"
+                )|list|length }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<div
+    class="uk-card
+           uk-card-default
+           uk-card-body"
+>
+
+
+    {% if orders %}
+
+
+    <div class="uk-overflow-auto">
+
+        <table
+            class="uk-table
+                   uk-table-divider
+                   uk-table-middle"
+        >
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Order
+                    </th>
+
+                    <th>
+                        Buyer
+                    </th>
+
+                    <th>
+                        Seller
+                    </th>
+
+                    <th>
+                        Amount
+                    </th>
+
+                    <th>
+                        Price
+                    </th>
+
+                    <th>
+                        Payment
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="orders-table-body">
+
+
+            {% for item in orders %}
+
+
+                <tr
+                    data-order-id="{{ item.id }}"
+                >
+
+
+                    <td>
+
+                        #{{ item.id }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ item.buyer_username }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ item.seller_username }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ item.amount }} USDT
+
+                    </td>
+
+
+                    <td>
+
+                        £{{ item.price }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ item.payment_method }}
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="status-badge"
+                            data-status
+                        >
+
+                            {{ item.status }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="/admin/orders/{{ item.id }}"
+                            class="uk-button
+                                   uk-button-default
+                                   uk-button-small"
+                        >
+
+                            Review
+
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+
+    <div
+        id="empty-orders"
+        class="empty-state"
+    >
+
+        No orders found.
+
+    </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+
+<div
+    class="uk-text-small
+           uk-text-muted
+           uk-margin-small-top"
+>
+
+    Last updated:
+
+    <span id="last-updated">
+        just now
+    </span>
+
+</div>
+
+
+{% endif %}
+
+
+</main>
+
+</div>
+
+
+
+<!-- ==================================================
+     UIKIT
+     ================================================== -->
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/uikit.min.js'
+    ) }}"
+>
+</script>
+
+
+<!-- ==================================================
+     THEME
+     ================================================== -->
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/theme.js'
+    ) }}"
+>
+</script>
+
+
+
+<!-- ==================================================
+     V1.5 LIVE ORDER UPDATE
+     ================================================== -->
+
+<script>
+
+let previousOrders = {};
+
+
+/*
+==================================================
+ESCAPE HTML
+==================================================
+*/
+
+function escapeHtml(value) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value ?? "";
+
+    return div.innerHTML;
+
+}
+
+
+/*
+==================================================
+STATUS CLASS
+==================================================
+*/
+
+function getStatusClass(status) {
+
+    if (status === "SETTLED") {
+
+        return "status-success";
+
+    }
+
+    if (status === "PENDING") {
+
+        return "status-pending";
+
+    }
+
+    if (status === "CANCELLED") {
+
+        return "status-danger";
+
+    }
+
+    return "";
+
+}
+
+
+/*
+==================================================
+BUILD ORDER ROW
+==================================================
+*/
+
+function buildOrderRow(order) {
+
+    const statusClass =
+        getStatusClass(
+            order.status
+        );
+
+
+    return `
+
+        <tr data-order-id="${order.id}">
+
+            <td>
+                #${order.id}
+            </td>
+
+            <td>
+                ${escapeHtml(
+                    order.buyer_username
+                )}
+            </td>
+
+            <td>
+                ${escapeHtml(
+                    order.seller_username
+                )}
+            </td>
+
+            <td>
+                ${order.amount} USDT
+            </td>
+
+            <td>
+                £${order.price}
+            </td>
+
+            <td>
+                ${escapeHtml(
+                    order.payment_method
+                )}
+            </td>
+
+            <td>
+
+                <span
+                    class="status-badge ${statusClass}"
+                    data-status
+                >
+
+                    ${order.status}
+
+                </span>
+
+            </td>
+
+            <td>
+
+                <a
+                    href="/admin/orders/${order.id}"
+                    class="uk-button
+                           uk-button-default
+                           uk-button-small"
+                >
+
+                    Review
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    `;
+
+}
+
+
+/*
+==================================================
+UPDATE ORDER LIST
+==================================================
+*/
+
+function updateOrders(data) {
+
+    const tbody =
+        document.getElementById(
+            "orders-table-body"
+        );
+
+
+    if (!tbody) {
+
+        return;
+
+    }
+
+
+    const orders =
+        data.orders || [];
+
+
+    /*
+    ----------------------------------------------
+    PENDING COUNT
+    ----------------------------------------------
+    */
+
+    const pendingCount =
+        document.getElementById(
+            "pending-count"
+        );
+
+
+    if (pendingCount) {
+
+        pendingCount.textContent =
+            "Pending: " +
+            data.pending_count;
+
+    }
+
+
+    /*
+    ----------------------------------------------
+    EMPTY STATE
+    ----------------------------------------------
+    */
+
+    if (orders.length === 0) {
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="8"
+                    class="uk-text-center uk-padding"
+                >
+
+                    No orders found.
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    /*
+    ----------------------------------------------
+    CHECK STATUS CHANGES
+    ----------------------------------------------
+    */
+
+    orders.forEach(
+        function(order) {
+
+            const oldOrder =
+                previousOrders[
+                    order.id
+                ];
+
+
+            if (
+                oldOrder &&
+                oldOrder.status !==
+                order.status
+            ) {
+
+                showStatusChange(
+                    order
+                );
+
+            }
+
+        }
+    );
+
+
+    /*
+    ----------------------------------------------
+    UPDATE TABLE
+    ----------------------------------------------
+    */
+
+    tbody.innerHTML =
+        orders
+            .map(
+                buildOrderRow
+            )
+            .join("");
+
+
+    /*
+    ----------------------------------------------
+    SAVE STATE
+    ----------------------------------------------
+    */
+
+    previousOrders = {};
+
+
+    orders.forEach(
+        function(order) {
+
+            previousOrders[
+                order.id
+            ] = {
+
+                status:
+                    order.status
+
+            };
+
+        }
+    );
+
+}
+
+
+/*
+==================================================
+STATUS CHANGE INDICATOR
+==================================================
+*/
+
+function showStatusChange(order) {
+
+    const indicator =
+        document.getElementById(
+            "live-indicator"
+        );
+
+
+    if (!indicator) {
+
+        return;
+
+    }
+
+
+    indicator.textContent =
+        "● Updated";
+
+
+    setTimeout(
+        function() {
+
+            indicator.textContent =
+                "● Live";
+
+        },
+        2000
+    );
+
+}
+
+
+/*
+==================================================
+LIVE API
+==================================================
+*/
+
+async function refreshOrders() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/admin/api/orders",
+                {
+                    method: "GET",
+                    cache: "no-store"
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "API request failed"
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            throw new Error(
+                data.message ||
+                "API error"
+            );
+
+        }
+
+
+        updateOrders(
+            data
+        );
+
+
+        const lastUpdated =
+            document.getElementById(
+                "last-updated"
+            );
+
+
+        if (lastUpdated) {
+
+            lastUpdated.textContent =
+                new Date()
+                    .toLocaleTimeString();
+
+        }
+
+
+        const indicator =
+            document.getElementById(
+                "live-indicator"
+            );
+
+
+        if (indicator) {
+
+            if (
+                indicator.textContent !==
+                "● Updated"
+            ) {
+
+                indicator.textContent =
+                    "● Live";
+
+            }
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Live update failed:",
+            error
+        );
+
+
+        const indicator =
+            document.getElementById(
+                "live-indicator"
+            );
+
+
+        if (indicator) {
+
+            indicator.textContent =
+                "● Offline";
+
+        }
+
+    }
+
+}
+
+
+/*
+==================================================
+INITIAL STATE
+==================================================
+*/
+
+document
+    .querySelectorAll(
+        "#orders-table-body tr[data-order-id]"
+    )
+    .forEach(
+        function(row) {
+
+            const id =
+                row.dataset.orderId;
+
+
+            const statusElement =
+                row.querySelector(
+                    "[data-status]"
+                );
+
+
+            const status =
+                statusElement
+                    ? statusElement.textContent.trim()
+                    : "";
+
+
+            previousOrders[id] = {
+
+                status:
+                    status
+
+            };
+
+        }
+    );
+
+
+/*
+==================================================
+POLL EVERY 5 SECONDS
+==================================================
+*/
+
+setInterval(
+    refreshOrders,
+    5000
+);
+
+</script>
+
+
+</body>
+
+</html>

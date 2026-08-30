@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        Order #{{ order.id }}
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/uikit.min.css'
+        ) }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     NAVBAR
+     ================================================== -->
+
+<nav class="uk-navbar-container app-navbar" uk-navbar>
+
+    <div class="uk-container uk-container-large">
+
+        <div class="uk-navbar">
+
+            <!-- Brand -->
+            <div class="uk-navbar-left">
+
+                <a href="/p2p"
+                   class="uk-navbar-item brand">
+                    P2P
+                </a>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <div class="uk-navbar-right">
+
+                <div class="uk-flex uk-flex-middle">
+
+                    <a href="/p2p"
+                       class="uk-button uk-button-default">
+                        Marketplace
+                    </a>
+
+                    <a href="/my-orders"
+                       class="uk-button uk-button-default uk-margin-small-left">
+                        My Orders
+                    </a>
+
+                    
+
+                   
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ==================================================
+     MAIN
+     ================================================== -->
+
+<main class="uk-section">
+
+
+<div class="uk-container uk-container-small">
+
+
+    <!-- ==================================================
+         HEADER
+         ================================================== -->
+
+    <div class="uk-margin-large-bottom">
+
+        <span class="uk-text-meta">
+            P2P ORDER
+        </span>
+
+        <h1 class="uk-heading-small uk-margin-small-top">
+            Order #{{ order.id }}
+        </h1>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         CURRENT STATUS
+         ================================================== -->
+
+    <div
+        class="uk-card
+               uk-card-default
+               uk-card-body
+               uk-margin-bottom"
+    >
+
+        <div
+            class="uk-flex
+                   uk-flex-between
+                   uk-flex-middle"
+        >
+
+            <div>
+
+                <span class="uk-text-meta">
+                    CURRENT STATUS
+                </span>
+
+                <h3
+                    id="current-status"
+                    class="uk-margin-small-top"
+                >
+
+                    {{ order.status }}
+
+                </h3>
+
+            </div>
+
+
+            <span
+                id="live-status"
+                class="status-badge"
+            >
+
+                ● Live
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         ORDER TIMELINE
+         ================================================== -->
+
+    <div
+        class="uk-card
+               uk-card-default
+               uk-card-body
+               uk-margin-bottom"
+    >
+
+        <h3>
+            Transaction Progress
+        </h3>
+
+
+        <ul
+            class="uk-list uk-list-divider uk-margin-medium-top"
+        >
+
+
+            <!-- ORDER CREATED -->
+
+            <li>
+
+                <div
+                    class="uk-flex
+                           uk-flex-middle"
+                >
+
+                    <span
+                        id="step-created"
+                        class="timeline-dot"
+                    >
+                        ✓
+                    </span>
+
+
+                    <div class="uk-margin-left">
+
+                        <strong>
+                            Order Created
+                        </strong>
+
+                        <div class="uk-text-small uk-text-muted">
+                            Offer successfully taken
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+
+            <!-- PAYMENT SENT -->
+
+            <li>
+
+                <div
+                    class="uk-flex
+                           uk-flex-middle"
+                >
+
+                    <span
+                        id="step-payment-sent"
+                        class="timeline-dot"
+                    >
+                        ○
+                    </span>
+
+
+                    <div class="uk-margin-left">
+
+                        <strong>
+                            Payment Sent
+                        </strong>
+
+                        <div class="uk-text-small uk-text-muted">
+                            Buyer sends payment
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+
+            <!-- PAYMENT CONFIRMED -->
+
+            <li>
+
+                <div
+                    class="uk-flex
+                           uk-flex-middle"
+                >
+
+                    <span
+                        id="step-payment-confirmed"
+                        class="timeline-dot"
+                    >
+                        ○
+                    </span>
+
+
+                    <div class="uk-margin-left">
+
+                        <strong>
+                            Payment Confirmed
+                        </strong>
+
+                        <div class="uk-text-small uk-text-muted">
+                            Seller confirms payment
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+
+            <!-- SETTLED -->
+
+            <li>
+
+                <div
+                    class="uk-flex
+                           uk-flex-middle"
+                >
+
+                    <span
+                        id="step-settled"
+                        class="timeline-dot"
+                    >
+                        ○
+                    </span>
+
+
+                    <div class="uk-margin-left">
+
+                        <strong>
+                            Settled
+                        </strong>
+
+                        <div class="uk-text-small uk-text-muted">
+                            Transaction completed
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         ORDER DETAILS
+         ================================================== -->
+
+    <div
+        class="uk-card
+               uk-card-default
+               uk-card-body
+               uk-margin-bottom"
+    >
+
+        <h3>
+            Order Details
+        </h3>
+
+
+        <dl class="uk-description-list uk-margin-medium-top">
+
+
+            <dt>
+                Buyer
+            </dt>
+
+            <dd>
+                {{ order.buyer_username }}
+            </dd>
+
+
+            <dt>
+                Seller
+            </dt>
+
+            <dd>
+                {{ order.seller_username }}
+            </dd>
+
+
+            <dt>
+                Amount
+            </dt>
+
+            <dd>
+                {{ order.amount }} USDT
+            </dd>
+
+
+            <dt>
+                Price
+            </dt>
+
+            <dd>
+                £{{ order.price }}
+            </dd>
+
+
+            <dt>
+                Payment Method
+            </dt>
+
+            <dd>
+                {{ order.payment_method }}
+            </dd>
+
+        </dl>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         ACTION AREA
+         ================================================== -->
+
+    <div
+        class="uk-card
+               uk-card-default
+               uk-card-body"
+    >
+
+        {% if order.status == "PENDING"
+              and order.buyer_id == session["user_id"] %}
+
+
+            <h3>
+                Payment Required
+            </h3>
+
+            <p class="uk-text-muted">
+
+                Send the agreed payment to the seller.
+                Once payment has been sent, confirm it below.
+
+            </p>
+
+
+            <form
+                action="/order/{{ order.id }}/action"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="payment_sent"
+                >
+
+
+                <button
+                    type="submit"
+                    class="uk-button
+                           uk-button-primary"
+                >
+
+                    I've Sent Payment
+
+                </button>
+
+            </form>
+
+
+        {% elif order.status == "PAYMENT_SENT"
+              and order.seller_id == session["user_id"] %}
+
+
+            <h3>
+                Payment Received?
+            </h3>
+
+            <p class="uk-text-muted">
+
+                Confirm that you have received the buyer's
+                payment before continuing.
+
+            </p>
+
+
+            <form
+                action="/order/{{ order.id }}/action"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="confirm_payment"
+                >
+
+
+                <button
+                    type="submit"
+                    class="uk-button
+                           uk-button-primary"
+                >
+
+                    Confirm Payment
+
+                </button>
+
+            </form>
+
+
+        {% elif order.status == "PAYMENT_CONFIRMED" %}
+
+
+            <div
+                class="uk-alert-primary"
+                uk-alert
+            >
+
+                <p>
+
+                    Payment has been confirmed.
+                    The order is waiting for admin settlement.
+
+                </p>
+
+            </div>
+
+
+        {% elif order.status == "SETTLED" %}
+
+
+            <div
+                class="uk-alert-success"
+                uk-alert
+            >
+
+                <h3>
+                    Transaction Completed
+                </h3>
+
+                <p>
+                    This order has been successfully settled.
+                </p>
+
+            </div>
+
+
+        {% elif order.status == "CANCELLED" %}
+
+
+            <div
+                class="uk-alert-danger"
+                uk-alert
+            >
+
+                <h3>
+                    Order Cancelled
+                </h3>
+
+                <p>
+                    This transaction has been cancelled.
+                </p>
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="uk-text-muted">
+
+                Waiting for the other party to complete
+                the next step.
+
+            </div>
+
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+</main>
+
+
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/uikit.min.js'
+    ) }}"
+></script>
+
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/theme.js'
+    ) }}"
+></script>
+
+
+
+<!-- ==================================================
+     TIMELINE LOGIC
+     ================================================== -->
+
+<script>
+
+const currentStatus =
+    "{{ order.status }}";
+
+
+function activateStep(id) {
+
+    const element =
+        document.getElementById(id);
+
+    if (!element) {
+
+        return;
+
+    }
+
+    element.textContent = "✓";
+
+    element.classList.add(
+        "timeline-complete"
+    );
+
+}
+
+
+activateStep(
+    "step-created"
+);
+
+
+if (
+    currentStatus === "PAYMENT_SENT" ||
+    currentStatus === "PAYMENT_CONFIRMED" ||
+    currentStatus === "SETTLED"
+) {
+
+    activateStep(
+        "step-payment-sent"
+    );
+
+}
+
+
+if (
+    currentStatus === "PAYMENT_CONFIRMED" ||
+    currentStatus === "SETTLED"
+) {
+
+    activateStep(
+        "step-payment-confirmed"
+    );
+
+}
+
+
+if (
+    currentStatus === "SETTLED"
+) {
+
+    activateStep(
+        "step-settled"
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

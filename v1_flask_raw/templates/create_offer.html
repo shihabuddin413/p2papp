@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Create Offer - P2P</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/uikit.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="uk-navbar-container app-navbar"
+     uk-navbar>
+
+    <div class="uk-container uk-container-large">
+
+        <div class="uk-navbar-left">
+
+            <a href="/p2p"
+               class="uk-navbar-item brand">
+                P2P
+            </a>
+
+        </div>
+
+
+        <div class="uk-navbar-right">
+
+            <a href="/p2p"
+               class="uk-button uk-button-default">
+                Marketplace
+            </a>
+
+            <button
+                class="theme-toggle uk-margin-left"
+                onclick="toggleTheme()"
+                type="button">
+                ◐
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="uk-container uk-container-small
+            uk-margin-large-top">
+
+
+    <div class="page-header">
+
+        <span class="uk-text-meta">
+            MARKETPLACE
+        </span>
+
+        <h1 class="page-title">
+            Create Offer
+        </h1>
+
+        <p class="uk-text-muted">
+            Create a new P2P buy or sell offer.
+        </p>
+
+    </div>
+
+
+    <div class="uk-card uk-card-default
+                uk-card-body">
+
+
+        <form method="POST"
+              action="/create-offer">
+
+
+            <div class="uk-margin">
+
+                <label class="uk-form-label">
+                    Offer Type
+                </label>
+
+                <select
+                    class="uk-select"
+                    name="type"
+                    required>
+
+                    <option value="">
+                        Select type
+                    </option>
+
+                    <option value="BUY">
+                        BUY
+                    </option>
+
+                    <option value="SELL">
+                        SELL
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="uk-margin">
+
+                <label class="uk-form-label">
+                    Amount
+                </label>
+
+                <div class="uk-form-controls">
+
+                    <input
+                        class="uk-input"
+                        type="number"
+                        name="amount"
+                        step="0.01"
+                        min="0"
+                        placeholder="100"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="uk-margin">
+
+                <label class="uk-form-label">
+                    Price
+                </label>
+
+                <div class="uk-form-controls">
+
+                    <input
+                        class="uk-input"
+                        type="number"
+                        name="price"
+                        step="0.01"
+                        min="0"
+                        placeholder="0.79"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="uk-margin">
+
+                <label class="uk-form-label">
+                    Payment Method
+                </label>
+
+                <select
+                    class="uk-select"
+                    name="payment_method"
+                    required>
+
+                    <option value="">
+                        Select payment method
+                    </option>
+
+                    <option value="Bank Transfer">
+                        Bank Transfer
+                    </option>
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="uk-margin-large-top">
+
+                <button
+                    type="submit"
+                    class="uk-button
+                           uk-button-primary
+                           uk-width-1-1">
+
+                    Create Offer
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+</div>
+
+
+<script src="{{ url_for('static',
+             filename='js/uikit.min.js') }}">
+</script>
+
+<script src="{{ url_for('static',
+             filename='js/theme.js') }}">
+</script>
+
+</body>
+</html>

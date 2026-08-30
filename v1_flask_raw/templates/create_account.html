@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Create Account - P2P</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/uikit.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+    <div class="uk-card uk-card-default
+                auth-card">
+
+        <div class="uk-flex
+                    uk-flex-between
+                    uk-flex-middle">
+
+            <a href="/" class="brand">
+                P2P
+            </a>
+
+            <button
+                class="theme-toggle"
+                onclick="toggleTheme()"
+                type="button">
+                ◐
+            </button>
+
+        </div>
+
+
+        <h1 class="uk-margin-large-top">
+            Create account
+        </h1>
+
+        <p class="uk-text-muted">
+            Join the P2P marketplace.
+        </p>
+
+
+        <form method="POST"
+              action="/create-account"
+              class="uk-margin-large-top">
+
+
+            <div class="uk-margin">
+
+                <label class="uk-form-label">
+                    Username
+                </label>
+
+                <input
+                    class="uk-input"
+                    type="text"
+                    name="username"
+                    required
+                    autocomplete="username">
+
+            </div>
+
+
+            <div class="uk-margin">
+
+                <label class="uk-form-label">
+                    Password
+                </label>
+
+                <input
+                    class="uk-input"
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="new-password">
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="uk-button uk-button-primary
+                       uk-width-1-1 uk-margin-top">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <p class="uk-text-center uk-text-small
+                  uk-margin-large-top">
+
+            Already have an account?
+
+            <a href="/login">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static',
+             filename='js/uikit.min.js') }}">
+</script>
+
+<script src="{{ url_for('static',
+             filename='js/theme.js') }}">
+</script>
+
+</body>
+</html>

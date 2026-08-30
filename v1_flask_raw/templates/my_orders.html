@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>My Orders - P2P</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/uikit.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<nav class="uk-navbar-container app-navbar" uk-navbar>
+
+    <div class="uk-container uk-container-large">
+
+        <div class="uk-navbar">
+
+            <!-- Brand -->
+            <div class="uk-navbar-left">
+
+                <a href="/p2p"
+                   class="uk-navbar-item brand">
+                    P2P
+                </a>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <div class="uk-navbar-right">
+
+                <div class="uk-flex uk-flex-middle">
+
+                    <a href="/p2p"
+                       class="uk-button uk-button-default">
+                        Marketplace
+                    </a>
+
+                    <a href="/my-orders"
+                       class="uk-button uk-button-default uk-margin-small-left">
+                        My Orders
+                    </a>
+
+                    <a href="/create-offer"
+                       class="uk-button uk-button-primary uk-margin-small-left">
+                        Create Offer
+                    </a>
+
+                    <button
+                        type="button"
+                        class="theme-toggle uk-margin-small-left"
+                        onclick="toggleTheme()"
+                        aria-label="Toggle theme">
+                        ◐
+                    </button>
+
+                    <a href="/logout"
+                       class="uk-button uk-button-default uk-margin-small-left">
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<div class="uk-container uk-container-large
+            uk-margin-large-top">
+
+
+    <div class="page-header">
+
+        <span class="uk-text-meta">
+            ACCOUNT
+        </span>
+
+        <h1 class="page-title">
+            My Orders
+        </h1>
+
+        <p class="uk-text-muted">
+            Your P2P trading activity.
+        </p>
+
+    </div>
+
+
+    {% if orders %}
+
+    <div class="uk-overflow-auto">
+
+        <table
+            class="uk-table uk-table-middle
+                   uk-table-divider">
+
+            <thead>
+
+                <tr>
+
+                    <th>Order</th>
+
+                    <th>Buyer</th>
+
+                    <th>Seller</th>
+
+                    <th>Amount</th>
+
+                    <th>Price</th>
+
+                    <th>Status</th>
+
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for order in orders %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            #{{ order.id }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ order.buyer_username }}
+                    </td>
+
+                    <td>
+                        {{ order.seller_username }}
+                    </td>
+
+                    <td>
+                        {{ order.amount }} USDT
+                    </td>
+
+                    <td>
+                        £{{ order.price }}
+                    </td>
+
+                    <td>
+
+                        <span class="status-badge">
+
+                            {{ order.status }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="/order/{{ order.id }}"
+                            class="uk-button
+                                   uk-button-default
+                                   uk-button-small">
+
+                            View
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="uk-card uk-card-default
+                empty-state">
+
+        <h3>
+            No orders yet
+        </h3>
+
+        <p>
+            Your orders will appear here.
+        </p>
+
+        <a href="/p2p"
+           class="uk-button uk-button-primary">
+
+            Browse Offers
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+<script src="{{ url_for('static',
+             filename='js/uikit.min.js') }}">
+</script>
+
+<script src="{{ url_for('static',
+             filename='js/theme.js') }}">
+</script>
+
+</body>
+</html>

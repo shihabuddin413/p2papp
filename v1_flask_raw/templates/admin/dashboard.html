@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/uikit.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <aside class="admin-sidebar">
+
+        <div class="brand uk-margin-bottom">
+            P2P ADMIN
+        </div>
+
+
+        <div class="uk-text-small
+                    uk-text-muted
+                    uk-margin-medium-bottom">
+
+            {{ admin_username }}
+
+        </div>
+
+
+        <a href="/admin"
+           class="sidebar-link active">
+
+            Dashboard
+
+        </a>
+
+
+        <a href="/admin/orders"
+           class="sidebar-link">
+
+            Orders
+
+        </a>
+
+
+        <a href="/admin/pending-orders"
+           class="sidebar-link">
+
+            Pending Orders
+
+        </a>
+
+
+        <a href="/admin/users"
+           class="sidebar-link">
+
+            Users
+
+        </a>
+
+
+        <a href="/admin/offers"
+           class="sidebar-link">
+
+            Offers
+
+        </a>
+        <a
+            href="/admin/exchange"
+            class="sidebar-link active"
+        >
+            Exchange
+        </a>
+
+
+        <div class="uk-margin-large-top">
+
+            <a href="/admin/logout"
+               class="sidebar-link">
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+        <button
+            class="theme-toggle uk-margin-top"
+            onclick="toggleTheme()"
+            type="button">
+
+            ◐
+
+        </button>
+
+    </aside>
+
+
+    <main class="admin-content">
+
+
+        <div class="page-header">
+
+            <span class="uk-text-meta">
+                ADMINISTRATION
+            </span>
+
+            <h1 class="page-title">
+                Dashboard
+            </h1>
+
+        </div>
+
+
+        <div class="uk-child-width-1-4@m
+                    uk-child-width-1-2@s"
+             uk-grid>
+
+
+            <div>
+
+                <div class="uk-card uk-card-default
+                            stat-card">
+
+                    <div class="stat-label">
+                        Users
+                    </div>
+
+                    <div class="stat-value">
+                        {{ users|length }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="uk-card uk-card-default
+                            stat-card">
+
+                    <div class="stat-label">
+                        Active Offers
+                    </div>
+
+                    <div class="stat-value">
+                        {{ offers|length }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="uk-card uk-card-default
+                            stat-card">
+
+                    <div class="stat-label">
+                        Orders
+                    </div>
+
+                    <div class="stat-value">
+                        {{ orders|length }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="uk-card uk-card-default
+                            stat-card">
+
+                    <div class="stat-label">
+                        Pending
+                    </div>
+
+                    <div class="stat-value">
+                        {{ pending_orders|length }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="uk-margin-large-top">
+
+            <div class="uk-flex
+                        uk-flex-between
+                        uk-flex-middle">
+
+                <h2>
+                    Pending Orders
+                </h2>
+
+                <a href="/admin/pending-orders">
+                    View all
+                </a>
+
+            </div>
+
+
+            <div class="uk-card uk-card-default
+                        uk-card-body">
+
+
+                {% if pending_orders %}
+
+                <div class="uk-overflow-auto">
+
+                    <table
+                        class="uk-table
+                               uk-table-divider">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Order</th>
+                                <th>Buyer</th>
+                                <th>Seller</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                        {% for order in pending_orders %}
+
+                            <tr>
+
+                                <td>
+                                    #{{ order.id }}
+                                </td>
+
+                                <td>
+                                    {{ order.buyer_username }}
+                                </td>
+
+                                <td>
+                                    {{ order.seller_username }}
+                                </td>
+
+                                <td>
+                                    {{ order.amount }}
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge
+                                                 status-pending">
+
+                                        {{ order.status }}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                {% else %}
+
+                <div class="empty-state">
+                    No pending orders.
+                </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static',
+             filename='js/uikit.min.js') }}">
+</script>
+
+<script src="{{ url_for('static',
+             filename='js/theme.js') }}">
+</script>
+
+</body>
+</html>

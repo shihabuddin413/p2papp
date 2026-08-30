@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Offers - Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/uikit.min.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<div class="admin-layout">
+
+
+<aside class="admin-sidebar">
+
+    <div class="brand uk-margin-bottom">
+        P2P ADMIN
+    </div>
+
+    <a href="/admin"
+       class="sidebar-link">
+        Dashboard
+    </a>
+
+    <a href="/admin/orders"
+       class="sidebar-link">
+        Orders
+    </a>
+
+    <a href="/admin/pending-orders"
+       class="sidebar-link">
+        Pending Orders
+    </a>
+
+    <a href="/admin/users"
+       class="sidebar-link">
+        Users
+    </a>
+
+    <a href="/admin/offers"
+       class="sidebar-link active">
+        Offers
+    </a>
+
+    <a
+        href="/admin/exchange"
+        class="sidebar-link active"
+    >
+        Exchange
+    </a>
+
+    <a href="/admin/logout"
+       class="sidebar-link uk-margin-large-top">
+        Logout
+    </a>
+
+    <button
+        class="theme-toggle uk-margin-top"
+        onclick="toggleTheme()"
+        type="button">
+        ◐
+    </button>
+
+</aside>
+
+
+<main class="admin-content">
+
+
+<div class="page-header">
+
+    <span class="uk-text-meta">
+        ADMINISTRATION
+    </span>
+
+    <h1 class="page-title">
+        Active Offers
+    </h1>
+
+</div>
+
+
+<div class="uk-card uk-card-default
+            uk-card-body">
+
+
+{% if offers %}
+
+<div class="uk-overflow-auto">
+
+<table class="uk-table
+              uk-table-divider
+              uk-table-middle">
+
+<thead>
+
+<tr>
+
+    <th>ID</th>
+    <th>User</th>
+    <th>Type</th>
+    <th>Amount</th>
+    <th>Price</th>
+    <th>Payment</th>
+    <th>Status</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for offer in offers %}
+
+<tr>
+
+    <td>
+        #{{ offer.id }}
+    </td>
+
+    <td>
+        {{ offer.username }}
+    </td>
+
+    <td>
+
+        <span class="status-badge">
+            {{ offer.type }}
+        </span>
+
+    </td>
+
+    <td>
+        {{ offer.amount }} USDT
+    </td>
+
+    <td>
+        £{{ offer.price }}
+    </td>
+
+    <td>
+        {{ offer.payment_method }}
+    </td>
+
+    <td>
+
+        <span class="status-badge
+                     status-success">
+
+            {{ offer.status }}
+
+        </span>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% else %}
+
+<div class="empty-state">
+    No active offers.
+</div>
+
+{% endif %}
+
+
+</div>
+
+
+</main>
+
+</div>
+
+
+<script src="{{ url_for('static',
+             filename='js/uikit.min.js') }}">
+</script>
+
+<script src="{{ url_for('static',
+             filename='js/theme.js') }}">
+</script>
+
+</body>
+</html>
